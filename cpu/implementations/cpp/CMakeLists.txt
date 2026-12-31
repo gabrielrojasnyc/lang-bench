@@ -9,7 +9,7 @@ endif()
 
 set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
 set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
-add_subdirectory(${CMAKE_SOURCE_DIR}/../../.toolchains/google-benchmark google-benchmark EXCLUDE_FROM_ALL)
+add_subdirectory(${CMAKE_SOURCE_DIR}/../../../.toolchains/google-benchmark google-benchmark EXCLUDE_FROM_ALL)
 
 add_library(model src/model.cpp)
 target_compile_options(model PRIVATE -Wall -Wextra)

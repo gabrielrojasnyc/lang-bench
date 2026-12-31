@@ -10,7 +10,8 @@ Six hand-written implementations of the same Llama-style forward pass, running `
 Languages: C++, Rust, Go, Java, Node.js, Python.
 
 Rejected alternatives:
-- **Shared GPU engine (Track 2).** Every language calls the same CUDA code, so it cannot rank languages.
+- **Shared GPU engine.** Every language calls the same CUDA code, so it cannot rank languages at math. It
+  answers a different question, in the [GPU track](../gpu/README.md).
 - **A bare matrix multiply loop.** Simpler, but it has no output that proves the work was done correctly.
 - **A 1B+ model.** Same math at about 70 times the cost, impractical in pure Python.
 

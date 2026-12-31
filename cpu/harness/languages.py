@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 IMPLEMENTATIONS = ROOT / "implementations"
+MODELS = ROOT.parent / "models"
 JAVA_CLASSPATH = "target/classes:target/deps/*"
 
 

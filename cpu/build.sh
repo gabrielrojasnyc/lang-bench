@@ -2,10 +2,10 @@
 # Builds the reference and all six implementations with ordinary release settings.
 set -euo pipefail
 cd "$(dirname "$0")"
-source toolchain/env.sh
+source ../toolchain/env.sh
 
 mkdir -p reference/build
-gcc -O3 -I .toolchains/llama2.c -o reference/build/reference reference/reference.c -lm
+gcc -O3 -I "$LANG_BENCH/.toolchains/llama2.c" -o reference/build/reference reference/reference.c -lm
 
 (cd implementations/cpp && cmake -S . -B build > /dev/null && cmake --build build -j > /dev/null)
 (cd implementations/rust && cargo build --quiet --release && cargo bench --quiet --no-run)

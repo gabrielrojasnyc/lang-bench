@@ -1,4 +1,4 @@
-# lang-bench
+# CPU track
 
 Which language is fastest when the language itself does the math?
 
@@ -42,18 +42,23 @@ Python runs only the plain loop, because it has no compiler to benefit from the 
 ## Reproduce
 
 Requires a DGX Spark or another ARM64 Linux machine with GCC, CMake, and `taskset`. Everything else is
-pinned, checked against official checksums, and installed inside this folder without sudo.
+pinned, checked against official checksums, and installed inside the project folder without sudo. Run from the
+project root:
 
 ```bash
-./toolchain/install.sh
+toolchain/install.sh
 ```
 
 ```bash
-./build.sh
+cpu/install.sh
 ```
 
 ```bash
-./benchmark.sh
+cpu/build.sh
+```
+
+```bash
+cpu/benchmark.sh
 ```
 
 A full run takes about 35 minutes, because processes are timed strictly one at a time. The core numbers in
@@ -62,7 +67,7 @@ A full run takes about 35 minutes, because processes are timed strictly one at a
 To rerun some languages and keep the other saved measurements:
 
 ```bash
-./benchmark.sh --only Rust,Java
+cpu/benchmark.sh --only Rust,Java
 ```
 
 ## How it is measured
@@ -80,7 +85,8 @@ To rerun some languages and keep the other saved measurements:
 
 - They describe raw math on one core. They say nothing about web services, concurrency, startup time, or
   allocation-heavy code. Java's garbage collector is barely exercised.
-- In production a GPU usually does this math, and then the language matters far less.
+- In production a GPU usually does this math, and then the language matters far less. The
+  [GPU track](../gpu/README.md) measures how much less.
 - Small choices moved results more than some of the gaps between languages:
   - Building Rust with `target-cpu=native` made its plain loop 10% slower. All builds now use ordinary
     release settings.
@@ -93,10 +99,10 @@ To rerun some languages and keep the other saved measurements:
 ## Layout
 
 ```
-toolchain/        pinned versions, installer, environment
+install.sh        the C reference and the two small models
 reference/        the C program every implementation must match
 implementations/  cpp  rust  go  java  node  python
 harness/          verify, run, report
 results/          tables, CSV, raw measurements
-docs/design.md    the question, the rules, and the reasons
+design.md         the question, the rules, and the reasons
 ```

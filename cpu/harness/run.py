@@ -15,12 +15,12 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from languages import LANGUAGES, ROOT, Language
+from languages import LANGUAGES, MODELS, ROOT, Language
 
 RUNS = 5
 STEPS = 256
 FAST_CORES = "15-19"  # Cortex-X925
-MODEL = ROOT / "models/stories15M.bin"
+MODEL = MODELS / "stories15M.bin"
 RESULTS = ROOT / "results"
 
 MAX_BUSY = 0.02

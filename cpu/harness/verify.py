@@ -10,11 +10,11 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from languages import LANGUAGES, ROOT, Language
+from languages import LANGUAGES, MODELS, ROOT, Language
 
 STEPS = 256
 LOGIT_TOLERANCE = 0.01
-MODELS = [ROOT / "models/stories260K.bin", ROOT / "models/stories15M.bin"]
+CHECKED_MODELS = [MODELS / "stories260K.bin", MODELS / "stories15M.bin"]
 
 
 def run(command: list[str], directory=ROOT) -> tuple[list[int], list[float]]:
@@ -40,11 +40,11 @@ def check(language: Language, kernel: str, model: Path, expected: tuple[list[int
 
 def main() -> int:
     reference = str(ROOT / "reference/build/reference")
-    expected = {model: run([reference, str(model), str(STEPS)]) for model in MODELS}
+    expected = {model: run([reference, str(model), str(STEPS)]) for model in CHECKED_MODELS}
     assert all(len(tokens) == STEPS for tokens, _ in expected.values())
 
     # Correctness does not depend on speed, so unlike the benchmark this runs everything at once.
-    jobs = [(language, kernel, model) for model in MODELS for language in LANGUAGES for kernel in language.kernels]
+    jobs = [(language, kernel, model) for model in CHECKED_MODELS for language in LANGUAGES for kernel in language.kernels]
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
         results = list(pool.map(lambda job: check(*job, expected[job[2]]), jobs))
 
