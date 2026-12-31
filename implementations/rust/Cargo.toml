@@ -1,0 +1,15 @@
+[package]
+name = "lang-bench"
+version = "0.1.0"
+edition = "2024"
+
+[dev-dependencies]
+criterion = { version = "=0.8.2", default-features = false, features = ["cargo_bench_support"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[[bench]]
+name = "generation"
+harness = false

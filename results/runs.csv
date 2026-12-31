@@ -1,0 +1,56 @@
+language,kernel,tool,run,tokens_per_second,p50_ms,p99_ms,peak_memory_mb
+Java,plain,JMH,1,162.1775,6.1665,6.3412,132.7930
+Java,vectorizable,JMH,1,493.4790,2.0231,2.2447,257.5898
+Node.js,plain,Tinybench,1,95.5990,10.4376,11.3950,140.6133
+Node.js,vectorizable,Tinybench,1,150.9848,6.6251,7.0166,161.4922
+Python,plain,pytest-benchmark,1,2.7925,357.9995,388.9601,666.5156
+Java,plain,JMH,2,162.1900,6.1658,6.3382,133.1484
+Java,vectorizable,JMH,2,489.2186,2.0420,2.2487,257.4219
+Node.js,plain,Tinybench,2,92.8693,10.4629,13.0062,139.8906
+Node.js,vectorizable,Tinybench,2,151.1792,6.6176,7.0102,193.8555
+Python,plain,pytest-benchmark,2,2.7946,357.4555,373.7744,666.0859
+Java,plain,JMH,3,162.2381,6.1641,6.3374,132.2227
+Java,vectorizable,JMH,3,495.6450,2.0174,2.2173,257.1094
+Node.js,plain,Tinybench,3,96.1564,10.3909,11.0308,140.4336
+Node.js,vectorizable,Tinybench,3,150.4117,6.6539,7.0336,162.0586
+Python,plain,pytest-benchmark,3,2.7991,357.2988,372.7194,666.5195
+Java,plain,JMH,4,162.2640,6.1610,6.3385,131.9062
+Java,vectorizable,JMH,4,485.1122,2.0580,2.2685,257.7383
+Node.js,plain,Tinybench,4,95.9565,10.4126,11.1990,140.9961
+Node.js,vectorizable,Tinybench,4,150.7130,6.6415,7.0150,162.0273
+Python,plain,pytest-benchmark,4,2.7896,358.0963,375.2462,666.5234
+Java,plain,JMH,5,162.0415,6.1738,6.3477,132.1875
+Java,vectorizable,JMH,5,494.2031,2.0199,2.2363,258.0703
+Node.js,plain,Tinybench,5,96.3385,10.3765,11.0070,140.0234
+Node.js,vectorizable,Tinybench,5,150.5853,6.6522,7.0323,161.3477
+Python,plain,pytest-benchmark,5,2.7944,357.6046,372.3167,667.3828
+C++,plain,Google Benchmark,1,184.1697,5.4292,5.5411,65.6680
+C++,vectorizable,Google Benchmark,1,578.7552,1.7275,1.8242,73.3047
+Rust,plain,Criterion,1,183.1664,5.4590,5.5479,68.7227
+Rust,vectorizable,Criterion,1,597.1529,1.6724,1.7838,72.0352
+Go,plain,testing,1,143.7063,6.9598,7.1275,67.4688
+Go,vectorizable,testing,1,442.6086,2.2649,2.4255,124.6016
+C++,plain,Google Benchmark,2,184.0614,5.4311,5.5263,65.6758
+C++,vectorizable,Google Benchmark,2,586.2338,1.7052,1.8010,73.3047
+Rust,plain,Criterion,2,183.0810,5.4628,5.5535,68.7852
+Rust,vectorizable,Criterion,2,595.5817,1.6777,1.7884,72.0977
+Go,plain,testing,2,143.7319,6.9566,7.1301,67.2578
+Go,vectorizable,testing,2,438.0079,2.2844,2.5203,124.7578
+C++,plain,Google Benchmark,3,184.1914,5.4307,5.5151,65.6797
+C++,vectorizable,Google Benchmark,3,578.0383,1.7275,1.8809,73.3008
+Rust,plain,Criterion,3,182.9292,5.4656,5.5917,68.7812
+Rust,vectorizable,Criterion,3,600.1127,1.6654,1.8119,72.0273
+Go,plain,testing,3,143.5947,6.9675,7.1269,67.4375
+Go,vectorizable,testing,3,437.5618,2.2893,2.4579,124.6016
+C++,plain,Google Benchmark,4,184.2628,5.4270,5.5129,65.6797
+C++,vectorizable,Google Benchmark,4,569.9784,1.7539,1.8483,73.3164
+Rust,plain,Criterion,4,182.9781,5.4653,5.5527,68.7734
+Rust,vectorizable,Criterion,4,590.4868,1.6935,1.8052,72.1875
+Go,plain,testing,4,143.6987,6.9631,7.1247,67.2656
+Go,vectorizable,testing,4,442.6118,2.2616,2.4300,124.6016
+C++,plain,Google Benchmark,5,184.2003,5.4290,5.5162,65.6758
+C++,vectorizable,Google Benchmark,5,579.9979,1.7235,1.8184,73.3164
+Rust,plain,Criterion,5,183.1242,5.4599,5.5524,68.7852
+Rust,vectorizable,Criterion,5,599.0665,1.6682,1.7763,72.0352
+Go,plain,testing,5,143.7548,6.9569,7.1210,67.3477
+Go,vectorizable,testing,5,441.0835,2.2738,2.4472,124.9141
