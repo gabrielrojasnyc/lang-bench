@@ -39,7 +39,7 @@ Matrix times vector is nearly all of the work. Both versions add the same produc
 Python runs `plain` only. It has no compiler to benefit from the second form.
 
 ## Measurement
-- Machine: `gb10-a595`, pinned to Cortex-X925 cores 15 to 19. Compute is single threaded. The extra
+- Machine: NVIDIA GB10 (DGX Spark), pinned to Cortex-X925 cores 15 to 19. Compute is single threaded. The extra
   cores exist so runtime helpers (JIT, garbage collector) do not steal time from it.
 - One iteration is one 256-token generation. 10 warmup, then 10 timed.
 - Python: 10 warmup tokens, then 1 timed generation, because it is far slower.
