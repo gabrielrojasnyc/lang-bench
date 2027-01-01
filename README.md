@@ -88,3 +88,8 @@ cpu/         the language does the math
 gpu/         the GPU does the math
 video/       the film, and the Blender and Python code that makes it from the results
 ```
+
+## License
+
+[Apache 2.0](LICENSE) for everything in this repository. The models, photos, engines, and libraries that the install
+scripts download keep their own licenses. YOLOv8 is AGPL-3.0, so check its terms before you build on it.
